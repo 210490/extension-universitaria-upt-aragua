@@ -1,4 +1,5 @@
 import { mkdir, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import { sanitizeFilename } from "./utils";
 import { ApiError } from "./api";
@@ -12,6 +13,18 @@ const ALLOWED = new Map<string, string>([
   ["image/svg+xml", ".svg"],
   ["application/pdf", ".pdf"],
 ]);
+
+const EN_VERCEL = Boolean(process.env.VERCEL);
+
+export function uploadsDir(): string {
+  return EN_VERCEL
+    ? path.join(os.tmpdir(), "upt-extension-uploads")
+    : path.join(process.cwd(), "public", "uploads");
+}
+
+export function uploadUrl(nombre: string): string {
+  return EN_VERCEL ? `/api/uploads/${nombre}` : `/uploads/${nombre}`;
+}
 
 export async function guardarArchivo(
   file: File,
@@ -28,7 +41,7 @@ export async function guardarArchivo(
     throw new ApiError("Formato no permitido. Use PDF, PNG, JPG, WEBP o SVG.", 400);
   }
 
-  const uploadDir = path.join(process.cwd(), "public", "uploads");
+  const uploadDir = uploadsDir();
   await mkdir(uploadDir, { recursive: true });
 
   const base = sanitizeFilename(file.name.replace(/\.[^.]+$/, "")).slice(0, 50);
@@ -36,5 +49,5 @@ export async function guardarArchivo(
   const buffer = Buffer.from(await file.arrayBuffer());
   await writeFile(path.join(uploadDir, nombre), buffer);
 
-  return { url: `/uploads/${nombre}`, nombre: file.name, bytes: file.size };
+  return { url: uploadUrl(nombre), nombre: file.name, bytes: file.size };
 }

@@ -7,6 +7,7 @@
  * PostgreSQL, manteniendo el mismo código de dominio que usa Prisma.
  */
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { buildSeedDatabase } from "./seed-data";
 
@@ -29,7 +30,9 @@ const MODELS = [
   "Noticia",
 ] as const;
 
-const DATA_DIR = path.join(process.cwd(), ".data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), "upt-extension-data")
+  : path.join(process.cwd(), ".data");
 const DB_FILE = path.join(DATA_DIR, "db.json");
 
 const NOW = () => new Date().toISOString();
@@ -124,10 +127,18 @@ function createId(prefix: string): string {
 
 function persist(): void {
   if (!cache) return;
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  const tmp = `${DB_FILE}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(cache, null, 2), "utf8");
-  fs.renameSync(tmp, DB_FILE);
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    const tmp = `${DB_FILE}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify(cache, null, 2), "utf8");
+    fs.renameSync(tmp, DB_FILE);
+  } catch (error) {
+    // En entornos serverless el sistema de archivos puede ser de solo lectura.
+    // La aplicación sigue funcionando con el almacén en memoria de esa instancia.
+    if (process.env.NODE_ENV !== "production") {
+      console.warn("[demo-store] No se pudo persistir el almacén local:", error);
+    }
+  }
 }
 
 function ensureShape(data: Collections): Collections {
