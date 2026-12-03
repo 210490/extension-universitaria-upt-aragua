@@ -160,7 +160,26 @@ Antes de compilar, verifique:
 1. `DEMO_MODE=false` y `DATABASE_URL` válida.
 2. `JWT_SECRET` con al menos 32 caracteres aleatorios.
 3. `NEXT_PUBLIC_SITE_URL` con el dominio real (HTTPS) para que los QR apunten correctamente.
-4. La carpeta `public/uploads/` con permisos de escritura.
+4. La carpeta `public/uploads/` con permisos de escritura (solo en servidor propio; en Vercel se usa Vercel Blob).
+
+### Despliegue en Vercel
+
+El sistema está desplegado en:
+
+**https://extension-universitaria-upt-aragua.vercel.app**
+
+Configuración usada en producción:
+
+- **PostgreSQL (Neon)** mediante la integración de Vercel Marketplace (`DATABASE_URL` y `DATABASE_URL_UNPOOLED`).
+- **Vercel Blob** para los archivos subidos: comprobantes e imágenes (`BLOB_READ_WRITE_TOKEN`).
+- `DEMO_MODE=false`, `JWT_SECRET` aleatorio y `NEXT_PUBLIC_SITE_URL` con el dominio de producción.
+
+Para aplicar el esquema y los datos en una base nueva:
+
+```bash
+npx prisma db push
+npm run db:seed
+```
 
 ---
 
