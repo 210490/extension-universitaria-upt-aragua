@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0a2540;
+  --blue: #1d4ed8;
+  --slate: #334155;
+  --border: #e2e8f0;
+  --cloud: #f4f6f9;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-white text-pizarra antialiased;
+  font-feature-settings: "ss01" on, "cv11" on;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-semibold tracking-tight text-institucional-700;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(29, 78, 216, 0.55);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f4f6f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+  border: 2px solid #f4f6f9;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+  }
+
+  .glass-dark {
+    background: rgba(10, 37, 64, 0.72);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 disabled:pointer-events-none disabled:opacity-55;
+  }
+
+  .btn-primary {
+    @apply bg-electrico text-white shadow-[0_10px_30px_-12px_rgba(29,78,216,0.75)] hover:-translate-y-0.5 hover:bg-institucional-700 hover:shadow-[0_16px_36px_-14px_rgba(10,37,64,0.7)] active:translate-y-0;
+  }
+
+  .btn-navy {
+    @apply bg-institucional-700 text-white hover:-translate-y-0.5 hover:bg-institucional-800;
+  }
+
+  .btn-secondary {
+    @apply border border-borde bg-white text-institucional-700 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-nube;
+  }
+
+  .btn-ghost {
+    @apply text-institucional-700 hover:bg-nube;
+  }
+
+  .btn-sm {
+    @apply rounded-lg px-3.5 py-2 text-xs;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-borde bg-white px-4 py-2.5 text-sm text-institucional-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-electrico focus:ring-4 focus:ring-electrico/10;
+  }
+
+  .textarea {
+    @apply input min-h-[108px] resize-y leading-relaxed;
+  }
+
+  .select {
+    @apply input appearance-none bg-[length:16px] bg-[right_14px_center] bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  .label {
+    @apply mb-1.5 block text-[12.5px] font-semibold text-institucional-700;
+  }
+
+  .help {
+    @apply mt-1 text-[11.5px] leading-relaxed text-slate-500;
+  }
+
+  .card {
+    @apply rounded-2xl border border-borde bg-white shadow-card;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-slate-300 hover:shadow-card-hover;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-electrico;
+  }
+
+  .eyebrow-light {
+    @apply inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-slate-300;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-borde bg-white px-3 py-1 text-[11.5px] font-semibold text-pizarra;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider;
+  }
+
+  .badge-pendiente {
+    @apply bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-200;
+  }
+  .badge-aprobado {
+    @apply bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200;
+  }
+  .badge-rechazado {
+    @apply bg-red-50 text-red-700 ring-1 ring-inset ring-red-200;
+  }
+  .badge-neutral {
+    @apply bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-200;
+  }
+  .badge-blue {
+    @apply bg-blue-50 text-blue-700 ring-1 ring-inset ring-blue-200;
+  }
+
+  .section {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .section-title {
+    @apply text-3xl font-semibold leading-[1.12] tracking-tight text-institucional-700 sm:text-4xl lg:text-[42px];
+  }
+
+  .section-lead {
+    @apply mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-600 sm:text-base;
+  }
+
+  .link-underline {
+    @apply relative inline-flex items-center gap-1.5 font-semibold text-electrico after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-electrico after:transition-all hover:after:w-full;
+  }
+
+  .divider {
+    @apply h-px w-full bg-borde;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(10, 37, 64, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10, 37, 64, 0.045) 1px, transparent 1px);
+    background-size: 52px 52px;
+  }
+
+  .bg-dots {
+    background-image: radial-gradient(rgba(10, 37, 64, 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  }
+
+  .table-wrap {
+    @apply w-full overflow-x-auto rounded-2xl border border-borde bg-white;
+  }
+
+  .table {
+    @apply w-full min-w-[720px] border-collapse text-left text-[13px];
+  }
+
+  .table thead th {
+    @apply border-b border-borde bg-nube px-4 py-3 text-[10.5px] font-bold uppercase tracking-wider text-slate-500;
+  }
+
+  .table tbody td {
+    @apply border-b border-borde/70 px-4 py-3 align-middle text-pizarra;
+  }
+
+  .table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .table tbody tr {
+    @apply transition-colors hover:bg-nube/60;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-slate-200/70;
+  }
+}
+
+/* Reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

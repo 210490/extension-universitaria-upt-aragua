@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A2540"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient>
+    <pattern id="g" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#FFFFFF" stroke-width="0.6" opacity="0.09"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#og)"/>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <circle cx="1010" cy="120" r="270" fill="#FFFFFF" opacity="0.05"/>
+  <circle cx="1010" cy="120" r="180" fill="none" stroke="#93C5FD" stroke-width="1" opacity="0.4"/>
+  <circle cx="1010" cy="120" r="120" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.25"/>
+  <text x="80" y="185" font-family="Arial" font-size="18" letter-spacing="4" fill="#93C5FD">UPT ARAGUA "FEDERICO BRITO FIGUEROA"</text>
+  <text x="80" y="275" font-family="Arial" font-size="52" font-weight="bold" fill="#FFFFFF">Extensión Universitaria</text>
+  <text x="80" y="335" font-family="Arial" font-size="52" font-weight="bold" fill="#FFFFFF">y Vinculación Social</text>
+  <text x="80" y="400" font-family="Arial" font-size="22" fill="#C7D8F5">Conocimiento que transforma comunidades.</text>
+  <rect x="80" y="455" width="250" height="56" rx="12" fill="#FFFFFF"/>
+  <text x="205" y="489" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#0A2540">Inscripciones abiertas</text>
+</svg>

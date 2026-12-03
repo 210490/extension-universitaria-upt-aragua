@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(160 .5 .5)">
+    <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#BACEEB"/>
+  </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(120 .5 .5)">
+    <stop offset="0%" stop-color="#1D4ED8"/><stop offset="100%" stop-color="#0A2540"/>
+  </linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" fill="none" stroke="#0A2540" stroke-width="0.7" opacity="0.07"/>
+    </pattern>
+    <radialGradient id="glow" cx="76%" cy="24%" r="60%">
+      <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#grid)"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <g><path d="M -100 900 Q 300 279.4890465820208 1300 16.43039264716208" fill="none" stroke="#BACEEB" stroke-width="1" opacity="0.31052884622011334"/><path d="M 60 900 Q 340 336.80829416029155 1270 -50.791075536981225" fill="none" stroke="#1D4ED8" stroke-width="2.2" opacity="0.5248369421530515"/><path d="M 220 900 Q 380 329.46380196139216 1240 -7.269621659070253" fill="none" stroke="#1D4ED8" stroke-width="2.2" opacity="0.33177694198209795"/><path d="M 380 900 Q 420 284.77451630402356 1210 45.687211118638515" fill="none" stroke="#BACEEB" stroke-width="1" opacity="0.49432351123075935"/><path d="M 540 900 Q 460 330.1980965770781 1180 -0.6928370799869299" fill="none" stroke="#1D4ED8" stroke-width="2.2" opacity="0.5576769439456984"/><path d="M 700 900 Q 500 325.9435975085944 1150 -37.01187204569578" fill="none" stroke="#1D4ED8" stroke-width="2.2" opacity="0.2943658546265215"/><path d="M 860 900 Q 540 314.5649935910478 1120 26.826369585469365" fill="none" stroke="#BACEEB" stroke-width="1" opacity="0.35577780750580135"/><path d="M 1020 900 Q 580 291.4170687040314 1090 -25.4280505143106" fill="none" stroke="#1D4ED8" stroke-width="2.2" opacity="0.5452021238580347"/><path d="M 1180 900 Q 620 417.03934024088085 1060 21.18270579725504" fill="none" stroke="#1D4ED8" stroke-width="2.2" opacity="0.403138952231966"/><circle cx="880" cy="300" r="120" fill="none" stroke="#1D4ED8" stroke-width="14" opacity="0.3"/><circle cx="880" cy="300" r="58" fill="none" stroke="#0A2540" stroke-width="3" opacity="0.35"/></g>
+  <path d="M0 812 L1200 742 L1200 900 L0 900 Z" fill="url(#band)" opacity="0.94"/>
+  <g opacity="0.85" transform="translate(58 838)">
+    <circle cx="12" cy="12" r="11" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+    <circle cx="12" cy="12" r="4.5" fill="#FFFFFF"/>
+    <text x="34" y="10" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="2" fill="#FFFFFF" opacity="0.9">UPT ARAGUA FBF</text>
+    <text x="34" y="25" font-family="Arial, Helvetica, sans-serif" font-size="8" letter-spacing="1.4" fill="#FFFFFF" opacity="0.6">EXTENSIÓN UNIVERSITARIA</text>
+  </g>
+  <text x="1140" y="862" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="2" fill="#FFFFFF" opacity="0.5">VINCULACIÓN SOCIAL</text>
+</svg>

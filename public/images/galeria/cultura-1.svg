@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(160 .5 .5)">
+    <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#DCE7F5"/>
+  </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(120 .5 .5)">
+    <stop offset="0%" stop-color="#1D4ED8"/><stop offset="100%" stop-color="#0A2540"/>
+  </linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0V56" fill="none" stroke="#0A2540" stroke-width="0.7" opacity="0.07"/>
+    </pattern>
+    <radialGradient id="glow" cx="76%" cy="24%" r="60%">
+      <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <rect width="1200" height="900" fill="url(#grid)"/>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <g><circle cx="782.3833384737372" cy="442.25944116245955" r="90" fill="none" stroke="#6D8FD6" stroke-width="1" opacity="0.5"/><circle cx="767.7319231629372" cy="485.7488070195541" r="148" fill="none" stroke="#1D4ED8" stroke-width="2" opacity="0.455"/><circle cx="747.1057068184018" cy="440.8902776055038" r="206" fill="none" stroke="#6D8FD6" stroke-width="1" opacity="0.41000000000000003"/><circle cx="762.659564204514" cy="433.4650592971593" r="264" fill="none" stroke="#1D4ED8" stroke-width="2" opacity="0.365"/><circle cx="764.3362120725214" cy="467.2788775572553" r="322" fill="none" stroke="#6D8FD6" stroke-width="1" opacity="0.32"/><circle cx="773.5606260038912" cy="443.5325704049319" r="380" fill="none" stroke="#1D4ED8" stroke-width="2" opacity="0.275"/><circle cx="810.9360021539032" cy="446.4547138288617" r="438" fill="none" stroke="#6D8FD6" stroke-width="1" opacity="0.22999999999999998"/><rect x="120" y="516.0771706805099" width="8" height="87.84565863898024" rx="4" fill="#1D4ED8" opacity="0.35"/><rect x="158" y="514.3020240578335" width="8" height="91.39595188433304" rx="4" fill="#1D4ED8" opacity="0.16"/><rect x="196" y="535.9134395932779" width="8" height="48.17312081344426" rx="4" fill="#1D4ED8" opacity="0.62"/><rect x="234" y="527.6184252870735" width="8" height="64.76314942585304" rx="4" fill="#1D4ED8" opacity="0.62"/><rect x="272" y="512.4878224940039" width="8" height="95.02435501199216" rx="4" fill="#1D4ED8" opacity="0.43"/><rect x="310" y="518.58925377368" width="8" height="82.82149245264009" rx="4" fill="#1D4ED8" opacity="0.26"/><rect x="348" y="503.9894317672588" width="8" height="112.02113646548241" rx="4" fill="#1D4ED8" opacity="0.33"/><rect x="386" y="530.7544006255921" width="8" height="58.491198748815805" rx="4" fill="#1D4ED8" opacity="0.46"/><rect x="424" y="467.6566345070023" width="8" height="184.68673098599538" rx="4" fill="#1D4ED8" opacity="0.25"/><rect x="462" y="495.17596745863557" width="8" height="129.64806508272886" rx="4" fill="#1D4ED8" opacity="0.54"/><rect x="500" y="474.49981480138376" width="8" height="171.00037039723247" rx="4" fill="#1D4ED8" opacity="0.49"/><rect x="538" y="486.45045406767167" width="8" height="147.09909186465666" rx="4" fill="#1D4ED8" opacity="0.49"/><rect x="576" y="451.3820997357834" width="8" height="217.23580052843317" rx="4" fill="#1D4ED8" opacity="0.55"/><rect x="614" y="446.9174089562148" width="8" height="226.16518208757043" rx="4" fill="#1D4ED8" opacity="0.46"/><rect x="652" y="514.9272236856632" width="8" height="90.14555262867361" rx="4" fill="#1D4ED8" opacity="0.52"/><rect x="690" y="490.6061861931812" width="8" height="138.7876276136376" rx="4" fill="#1D4ED8" opacity="0.52"/><rect x="728" y="466.86280978959985" width="8" height="186.2743804208003" rx="4" fill="#1D4ED8" opacity="0.62"/><rect x="766" y="453.011057873955" width="8" height="213.97788425209" rx="4" fill="#1D4ED8" opacity="0.61"/><rect x="804" y="473.40634729596786" width="8" height="173.18730540806428" rx="4" fill="#1D4ED8" opacity="0.36"/><rect x="842" y="485.37989237578586" width="8" height="149.24021524842829" rx="4" fill="#1D4ED8" opacity="0.24"/><rect x="880" y="503.77908065682277" width="8" height="112.44183868635446" rx="4" fill="#1D4ED8" opacity="0.50"/><rect x="918" y="460.40607368107885" width="8" height="199.1878526378423" rx="4" fill="#1D4ED8" opacity="0.23"/><rect x="956" y="513.9159304788336" width="8" height="92.16813904233277" rx="4" fill="#1D4ED8" opacity="0.37"/><rect x="994" y="488.7297980184667" width="8" height="142.54040396306664" rx="4" fill="#1D4ED8" opacity="0.33"/><rect x="1032" y="511.5402408200316" width="8" height="96.91951835993677" rx="4" fill="#1D4ED8" opacity="0.18"/><rect x="1070" y="521.5520393650513" width="8" height="76.89592126989737" rx="4" fill="#1D4ED8" opacity="0.47"/></g>
+  <path d="M0 812 L1200 742 L1200 900 L0 900 Z" fill="url(#band)" opacity="0.94"/>
+  <g opacity="0.85" transform="translate(58 838)">
+    <circle cx="12" cy="12" r="11" fill="none" stroke="#FFFFFF" stroke-width="1.2"/>
+    <circle cx="12" cy="12" r="4.5" fill="#FFFFFF"/>
+    <text x="34" y="10" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="2" fill="#FFFFFF" opacity="0.9">UPT ARAGUA FBF</text>
+    <text x="34" y="25" font-family="Arial, Helvetica, sans-serif" font-size="8" letter-spacing="1.4" fill="#FFFFFF" opacity="0.6">EXTENSIÓN UNIVERSITARIA</text>
+  </g>
+  <text x="1140" y="862" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="9" letter-spacing="2" fill="#FFFFFF" opacity="0.5">VINCULACIÓN SOCIAL</text>
+</svg>

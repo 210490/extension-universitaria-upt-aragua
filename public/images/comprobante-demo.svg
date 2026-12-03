@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 960" width="720" height="960" role="img">
+  <rect width="720" height="960" fill="#F4F6F9"/>
+  <rect x="60" y="50" width="600" height="860" rx="18" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <rect x="60" y="50" width="600" height="120" rx="18" fill="#0A2540"/>
+  <rect x="60" y="150" width="600" height="20" fill="#0A2540"/>
+  <circle cx="112" cy="112" r="24" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="112" y="119" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF">UPT</text>
+  <text x="150" y="102" font-family="Arial" font-size="15" font-weight="bold" fill="#FFFFFF">UPT ARAGUA FBF</text>
+  <text x="150" y="124" font-family="Arial" font-size="11" fill="#BAD4FF">BANCO DE VENEZUELA · DEMO</text>
+  <text x="96" y="222" font-family="Arial" font-size="18" font-weight="bold" fill="#0A2540">COMPROBANTE DE PAGO</text>
+  <text x="96" y="246" font-family="Arial" font-size="12" fill="#64748B">Documento de demostración · no posee validez bancaria</text>
+  <line x1="96" y1="270" x2="624" y2="270" stroke="#E2E8F0"/>
+  <text x="96" y="312" font-family="Arial" font-size="11" letter-spacing="1" fill="#64748B">REFERENCIA</text>
+      <text x="96" y="334" font-family="Arial" font-size="16" font-weight="bold" fill="#0A2540">0012345678</text><text x="96" y="364" font-family="Arial" font-size="11" letter-spacing="1" fill="#64748B">FECHA</text>
+      <text x="96" y="386" font-family="Arial" font-size="16" font-weight="bold" fill="#0A2540">12/10/2026</text><text x="96" y="416" font-family="Arial" font-size="11" letter-spacing="1" fill="#64748B">CONCEPTO</text>
+      <text x="96" y="438" font-family="Arial" font-size="16" font-weight="bold" fill="#0A2540">Curso de Extensión</text><text x="96" y="468" font-family="Arial" font-size="11" letter-spacing="1" fill="#64748B">MONTO</text>
+      <text x="96" y="490" font-family="Arial" font-size="16" font-weight="bold" fill="#0A2540">Bs. 450,00</text><text x="96" y="520" font-family="Arial" font-size="11" letter-spacing="1" fill="#64748B">TITULAR</text>
+      <text x="96" y="542" font-family="Arial" font-size="16" font-weight="bold" fill="#0A2540">Andrea Sofía González</text><text x="96" y="572" font-family="Arial" font-size="11" letter-spacing="1" fill="#64748B">CÉDULA</text>
+      <text x="96" y="594" font-family="Arial" font-size="16" font-weight="bold" fill="#0A2540">V-28.765.432</text>
+  <rect x="96" y="650" width="528" height="120" rx="12" fill="#F4F6F9" stroke="#E2E8F0"/>
+  <text x="120" y="686" font-family="Arial" font-size="11" letter-spacing="1" fill="#64748B">ESTADO DE VALIDACIÓN</text>
+  <text x="120" y="722" font-family="Arial" font-size="20" font-weight="bold" fill="#B45309">EN REVISIÓN POR LA COORDINACIÓN</text>
+  <text x="120" y="748" font-family="Arial" font-size="11" fill="#64748B">Consigne este comprobante o súbalo desde el sistema.</text>
+  <line x1="96" y1="810" x2="624" y2="810" stroke="#E2E8F0"/>
+  <text x="96" y="838" font-family="Arial" font-size="10" fill="#64748B">Extensión Universitaria y Vinculación Social · UPT Aragua FBF</text>
+  <text x="96" y="858" font-family="Arial" font-size="10" fill="#94A3B8">Comprobante generado como material de demostración.</text>
+</svg>

@@ -1,0 +1,274 @@
+// Prisma schema — Sistema Integral de Extensión Universitaria y Vinculación Social
+// UPT Aragua "Federico Brito Figueroa"
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  PROFESOR
+  ESTUDIANTE
+}
+
+enum TipoActividad {
+  CURSO
+  TALLER
+  DEPORTE
+  CULTURA
+  ACREDITABLE
+  EMPRENDIMIENTO
+}
+
+enum EstadoInscripcion {
+  PENDIENTE
+  APROBADO
+  RECHAZADO
+}
+
+enum CategoriaGaleria {
+  CULTURA
+  DEPORTES
+  COMUNIDAD
+  EVENTOS
+}
+
+enum EstadoProyecto {
+  EN_EJECUCION
+  CULMINADO
+  SUSPENDIDO
+}
+
+model User {
+  id             String    @id @default(cuid())
+  nombres        String
+  apellidos      String
+  cedula         String    @unique
+  email          String    @unique
+  telefono       String
+  password       String
+  role           Role      @default(ESTUDIANTE)
+  pnf            String?
+  trayecto       String?
+  seccion        String?
+  activo         Boolean   @default(true)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  inscripciones       Inscripcion[]
+  actividadesAsignadas ActividadOferta[]  @relation("ProfesorActividades")
+  pagosVerificados    PagoComprobante[]   @relation("PagoVerificadoPor")
+  seguimiento         SeguimientoGraduado?
+  emprendimientos     Emprendimiento[]
+  proyectos           ProyectoComunitario[]
+  noticias            Noticia[]
+
+  @@index([role])
+  @@index([apellidos, nombres])
+}
+
+model Departamento {
+  id          String   @id @default(cuid())
+  nombre      String
+  slug        String   @unique
+  descripcion String
+  icono       String?
+  orden       Int      @default(0)
+  createdAt   DateTime @default(now())
+
+  actividades ActividadOferta[]
+}
+
+model PeriodoAcademico {
+  id        String   @id @default(cuid())
+  nombre    String   @unique
+  inicio    DateTime
+  fin       DateTime
+  activo    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model ActividadOferta {
+  id               String        @id @default(cuid())
+  titulo           String
+  tipo             TipoActividad
+  resena           String
+  cronograma       String?
+  duracion         String
+  fechaInicio      DateTime
+  cuposMaximos     Int           @default(30)
+  telefonoContacto String
+  emailContacto    String
+  datosBancarios   String?
+  costo            Decimal       @default(0) @db.Decimal(12, 2)
+  profesorId       String?
+  departamentoId   String?
+  imagenUrl        String?
+  activo           Boolean       @default(true)
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  profesor     User?         @relation("ProfesorActividades", fields: [profesorId], references: [id], onDelete: SetNull)
+  departamento Departamento? @relation(fields: [departamentoId], references: [id], onDelete: SetNull)
+  inscripciones Inscripcion[]
+
+  @@index([tipo, activo])
+  @@index([profesorId])
+}
+
+model Inscripcion {
+  id              String            @id @default(cuid())
+  userId          String
+  actividadId     String
+  trayecto        String
+  seccion         String
+  carreraPnf      String
+  datosExtraJson  Json?
+  asistenciaJson  Json?
+  estado          EstadoInscripcion @default(PENDIENTE)
+  codigoPlanilla  String            @unique
+  observaciones   String?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  actividad ActividadOferta  @relation(fields: [actividadId], references: [id], onDelete: Cascade)
+  pago      PagoComprobante?
+
+  @@unique([userId, actividadId])
+  @@index([estado])
+  @@index([actividadId])
+}
+
+model PagoComprobante {
+  id                  String   @id @default(cuid())
+  inscripcionId       String   @unique
+  referenciaBancaria  String
+  fechaPago           DateTime
+  monto               Decimal? @db.Decimal(12, 2)
+  archivoUrl          String
+  verificadoPorAdmin  Boolean  @default(false)
+  verificadoPorId     String?
+  fechaVerificacion   DateTime?
+  observaciones       String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  inscripcion Inscripcion @relation(fields: [inscripcionId], references: [id], onDelete: Cascade)
+  verificadoPor User?     @relation("PagoVerificadoPor", fields: [verificadoPorId], references: [id], onDelete: SetNull)
+}
+
+model GaleriaItem {
+  id              String           @id @default(cuid())
+  titulo          String
+  categoria       CategoriaGaleria
+  descripcion     String?
+  imagenUrl       String
+  destacado       Boolean          @default(false)
+  fechaPublicacion DateTime        @default(now())
+
+  @@index([categoria])
+}
+
+model SeguimientoGraduado {
+  id                  String   @id @default(cuid())
+  userId              String?  @unique
+  nombres             String
+  apellidos           String
+  cedula              String
+  anioEgreso          Int
+  titulo              String
+  empresaActual       String?
+  cargo               String?
+  situacionLaboral    String?
+  telefono            String
+  email               String
+  pnf                 String?
+  trayecto            String?
+  seccion             String?
+  interesCursos       Boolean  @default(false)
+  interesPostgrado    Boolean  @default(false)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([anioEgreso])
+}
+
+model Emprendimiento {
+  id               String   @id @default(cuid())
+  nombre           String
+  rubro            String
+  descripcion      String
+  responsableNombre String
+  cedula           String
+  telefono         String
+  email            String
+  comunidad        String?
+  pnf              String?
+  trayecto         String?
+  seccion          String?
+  estado           String   @default("EN_REVISION")
+  userId           String?
+  createdAt        DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model ProyectoComunitario {
+  id                  String         @id @default(cuid())
+  titulo              String
+  descripcion         String
+  pnf                 String
+  trayecto            String?
+  seccion             String?
+  comunidadBeneficiada String
+  tutorAcademico      String
+  responsables        String
+  telefonoContacto    String
+  emailContacto       String
+  fechaInicio         DateTime?
+  estado              EstadoProyecto @default(EN_EJECUCION)
+  userId              String?
+  createdAt           DateTime       @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model SolicitudProtocolo {
+  id            String   @id @default(cuid())
+  evento        String
+  fechaEvento   DateTime
+  hora          String
+  lugar         String
+  solicitante   String
+  cedula        String
+  telefono      String
+  email         String
+  tipoApoyo     String
+  descripcion   String
+  pnf           String?
+  trayecto      String?
+  seccion       String?
+  estado        String   @default("RECIBIDA")
+  createdAt     DateTime @default(now())
+}
+
+model Noticia {
+  id        String   @id @default(cuid())
+  titulo    String
+  resumen   String
+  contenido String
+  imagenUrl String?
+  publicada Boolean  @default(true)
+  autorId   String?
+  createdAt DateTime @default(now())
+
+  autor User? @relation(fields: [autorId], references: [id], onDelete: SetNull)
+}
