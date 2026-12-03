@@ -15,6 +15,9 @@ const ALLOWED = new Map<string, string>([
 ]);
 
 const EN_VERCEL = Boolean(process.env.VERCEL);
+const USAR_BLOB = Boolean(
+  process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID,
+);
 
 export function uploadsDir(): string {
   return EN_VERCEL
@@ -41,12 +44,25 @@ export async function guardarArchivo(
     throw new ApiError("Formato no permitido. Use PDF, PNG, JPG, WEBP o SVG.", 400);
   }
 
-  const uploadDir = uploadsDir();
-  await mkdir(uploadDir, { recursive: true });
-
   const base = sanitizeFilename(file.name.replace(/\.[^.]+$/, "")).slice(0, 50);
   const nombre = `${prefijo}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}-${base}${ext}`;
   const buffer = Buffer.from(await file.arrayBuffer());
+
+  if (USAR_BLOB) {
+    // Vercel Blob persiste los archivos fuera del sistema de archivos efímero
+    // de las funciones serverless, de modo que siguen disponibles tras un
+    // reinicio o desde otra instancia.
+    const { put } = await import("@vercel/blob");
+    const blob = await put(nombre, buffer, {
+      access: "public",
+      contentType: file.type,
+      addRandomSuffix: false,
+    });
+    return { url: blob.url, nombre: file.name, bytes: file.size };
+  }
+
+  const uploadDir = uploadsDir();
+  await mkdir(uploadDir, { recursive: true });
   await writeFile(path.join(uploadDir, nombre), buffer);
 
   return { url: uploadUrl(nombre), nombre: file.name, bytes: file.size };
